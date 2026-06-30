@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSU Design Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #09090C;
+      --surface:   #111116;
+      --border:    #1D1D26;
+      --accent:    #D63FA8;
+      --text:      #EEEEF2;
+      --muted:     #7A7A8C;
+      --tag-bg:    #18181F;
+      --tag-text:  #9595A8;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 0 24px;
+    }
+
+    header {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .site-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 0 80px;
+    }
+
+    .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .project-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 18px 22px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      background: #161620;
+      border-color: #2A2A38;
+      border-left-color: var(--accent);
+    }
+
+    .project-card.inactive {
+      opacity: 0.45;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .empty-state {
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 0 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.5;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 24px; }
+      .card-meta .tag { display: none; }
+      .project-card { padding: 14px 16px; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-row">
+      <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#18081A"/>
+        <path d="M18 8L28 14V22L18 28L8 22V14L18 8Z" stroke="#D63FA8" stroke-width="1.5" fill="none"/>
+        <path d="M18 14L23 17V23L18 26L13 23V17L18 14Z" fill="#D63FA8" opacity="0.25"/>
+      </svg>
+      <span class="site-label">Future State University</span>
+    </div>
+    <h1>Design Review</h1>
+    <p class="subtitle">Prototypes and documents shared for internal review.</p>
+  </header>
+
+  <main>
+    <p class="section-label">Projects</p>
+    <div class="project-list" id="project-list"></div>
+  </main>
+
+  <footer>
+    <span class="footer-label" id="footer-date"></span>
+    <div class="footer-dot"></div>
+    <span class="footer-label">Internal use only</span>
+  </footer>
+
+  <script>
+    /* ─── ADD YOUR PROJECTS HERE ───────────────────────────────────────────
+       Each entry:
+         name    — display name
+         desc    — one-line description
+         tag     — category label (Design, Prototype, Docs, etc.)
+         url     — relative path like "persona-cards/index.html" or full URL
+                   Set url to "" to show the card as inactive/coming soon
+    ─────────────────────────────────────────────────────────────────────── */
+    const projects = [
+      {
+        name: "Persona Cards",
+        desc: "Project archetypes derived from user research — CEO review draft",
+        tag: "Design",
+        url: "persona-cards/index.html"
+      },
+      {
+        name: "Onboarding Flow",
+        desc: "Step-by-step onboarding prototype for new institution admins",
+        tag: "Prototype",
+        url: ""
+      },
+      {
+        name: "Platform Dashboard",
+        desc: "Admin dashboard layout exploration — fsu-platform reference",
+        tag: "Prototype",
+        url: ""
+      }
+    ];
+    /* ─── END PROJECT LIST ─────────────────────────────────────────────── */
+
+    const list = document.getElementById('project-list');
+
+    if (projects.length === 0) {
+      list.innerHTML = '<div class="empty-state">No projects yet — add entries to the projects array in index.html</div>';
+    } else {
+      projects.forEach(p => {
+        const el = document.createElement(p.url ? 'a' : 'div');
+        if (p.url) el.href = p.url;
+        el.className = 'project-card' + (p.url ? '' : ' inactive');
+        el.innerHTML = `
+          <div class="card-body">
+            <div class="card-name">${p.name}${!p.url ? ' <span style="font-size:11px;color:var(--muted);font-weight:400;">— coming soon</span>' : ''}</div>
+            <div class="card-desc">${p.desc}</div>
+          </div>
+          <div class="card-meta">
+            <span class="tag">${p.tag}</span>
+            ${p.url ? '<span class="arrow" aria-hidden="true">→</span>' : ''}
+          </div>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    const d = new Date();
+    document.getElementById('footer-date').textContent =
+      'Last updated ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  </script>
+
+</body>
+</html>
